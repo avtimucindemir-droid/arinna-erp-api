@@ -1,6 +1,6 @@
 """
 Arinna ERP - Veritabanı Bağlantısı
-SQLite (demo) → PostgreSQL (prodüksiyon) geçişi için hazır
+SQLite (geliştirme) → PostgreSQL (prodüksiyon) geçişi için hazır
 """
 import os
 from pathlib import Path
@@ -59,55 +59,106 @@ def _seed_initial_data():
             return
 
         # Kategoriler
-        cats = {
-            "Bikini Üst": Category(name="Bikini Üst", description="Bikini üst parçaları"),
-            "Bikini Alt": Category(name="Bikini Alt", description="Bikini alt parçaları"),
-            "Tek Parça":  Category(name="Tek Parça",  description="Tek parça mayo"),
-            "Cover-Up":   Category(name="Cover-Up",   description="Pareo, kaftan ve üst giysiler"),
-            "Aksesuar":   Category(name="Aksesuar",   description="Şapka, çanta ve aksesuarlar"),
-        }
-        session.add_all(cats.values())
+        cat_bikini_ust = Category(name="Bikini Üst", description="Bikini üst parçaları")
+        cat_bikini_alt = Category(name="Bikini Alt", description="Bikini alt parçaları")
+        cat_tek_parca = Category(name="Tek Parça", description="Tek parça mayo")
+        cat_coverup = Category(name="Cover-Up", description="Pareo, kaftan ve üst giysiler")
+        cat_aksesuar = Category(name="Aksesuar", description="Şapka, çanta ve aksesuarlar")
+        session.add_all([cat_bikini_ust, cat_bikini_alt, cat_tek_parca, cat_coverup, cat_aksesuar])
         session.flush()
 
-        # Ürün + varyant + stok
-        items = [
-            ("Arinna Bikini Üst - Coral", "Bikini Üst", [
-                ("ARN-BU-CORAL-XS", "Coral", "XS", 299.0, 30),
-                ("ARN-BU-CORAL-S",  "Coral", "S",  299.0, 50),
-                ("ARN-BU-CORAL-M",  "Coral", "M",  299.0, 60),
-                ("ARN-BU-CORAL-L",  "Coral", "L",  299.0, 40),
-                ("ARN-BU-CORAL-XL", "Coral", "XL", 299.0, 20),
-            ]),
-            ("Arinna Bikini Alt - Coral", "Bikini Alt", [
-                ("ARN-BA-CORAL-XS", "Coral", "XS", 249.0, 30),
-                ("ARN-BA-CORAL-S",  "Coral", "S",  249.0, 50),
-                ("ARN-BA-CORAL-M",  "Coral", "M",  249.0, 70),
-                ("ARN-BA-CORAL-L",  "Coral", "L",  249.0, 35),
-                ("ARN-BA-CORAL-XL", "Coral", "XL", 249.0, 15),
-            ]),
-            ("Arinna Tek Parça - Navy", "Tek Parça", [
-                ("ARN-TP-NAVY-XS", "Navy", "XS", 449.0, 20),
-                ("ARN-TP-NAVY-S",  "Navy", "S",  449.0, 45),
-                ("ARN-TP-NAVY-M",  "Navy", "M",  449.0, 55),
-                ("ARN-TP-NAVY-L",  "Navy", "L",  449.0, 35),
-                ("ARN-TP-NAVY-XL", "Navy", "XL", 449.0, 15),
-            ]),
-            ("Arinna Bikini Üst - Turquoise", "Bikini Üst", [
-                ("ARN-BU-TURQ-S",  "Turquoise", "S",  329.0, 40),
-                ("ARN-BU-TURQ-M",  "Turquoise", "M",  329.0, 45),
-                ("ARN-BU-TURQ-L",  "Turquoise", "L",  329.0, 30),
-            ]),
-            ("Arinna Cover-Up - White", "Cover-Up", [
-                ("ARN-CU-WHITE-OS", "White", "One Size", 399.0, 60),
-            ]),
+        # Ürünler ve varyantlar
+        products_data = [
+            {
+                "name": "Blue Voyage – Bikini Üst",
+                "category": cat_bikini_ust,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-BV-TOP",
+                "price": 18000.0,
+                "sizes": [("XS", 10), ("S", 40), ("M", 35), ("L", 15)]
+            },
+            {
+                "name": "Blue Voyage – Bikini Alt",
+                "category": cat_bikini_alt,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-BV-BTM",
+                "price": 18000.0,
+                "sizes": [("XS", 10), ("S", 30), ("M", 40), ("L", 20)]
+            },
+            {
+                "name": "Coral Kingdom – Bikini Üst",
+                "category": cat_bikini_ust,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-CK-TOP",
+                "price": 18000.0,
+                "sizes": [("XS", 10), ("S", 40), ("M", 35), ("L", 15)]
+            },
+            {
+                "name": "Coral Kingdom – Bikini Alt",
+                "category": cat_bikini_alt,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-CK-BTM",
+                "price": 18000.0,
+                "sizes": [("XS", 10), ("S", 30), ("M", 40), ("L", 20)]
+            },
+            {
+                "name": "Lost Isles – Bikini Üst",
+                "category": cat_bikini_ust,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-LI-TOP",
+                "price": 18000.0,
+                "sizes": [("XS", 10), ("S", 40), ("M", 35), ("L", 15)]
+            },
+            {
+                "name": "Lost Isles – Bikini Alt",
+                "category": cat_bikini_alt,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-LI-BTM",
+                "price": 18000.0,
+                "sizes": [("XS", 10), ("S", 30), ("M", 40), ("L", 20)]
+            },
+            {
+                "name": "Dancing Tides – Mayo",
+                "category": cat_tek_parca,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-DT",
+                "price": 20000.0,
+                "sizes": [("XS", 10), ("S", 40), ("M", 35), ("L", 15)]
+            },
+            {
+                "name": "Sea of Wonder – Mayo",
+                "category": cat_tek_parca,
+                "season": "2025 SS",
+                "sku_prefix": "ARN-SOW",
+                "price": 20000.0,
+                "sizes": [("XS", 10), ("S", 40), ("M", 35), ("L", 15)]
+            },
         ]
 
-        for prod_name, cat_name, variants in items:
-            product = Product(name=prod_name, category_id=cats[cat_name].id, season="2025 SS", is_active=True)
+        for pd in products_data:
+            product = Product(
+                name=pd["name"],
+                category=pd["category"],
+                season=pd["season"],
+                description="",
+                is_active=True
+            )
             session.add(product)
             session.flush()
-            for sku, color, size, price, qty in variants:
-                variant = Variant(product_id=product.id, sku=sku, color=color, size=size, sale_price=price, cost_price=price*0.4, is_active=True)
+
+            for size, qty in pd["sizes"]:
+                variant = Variant(
+                    product=product,
+                    sku=f"{pd['sku_prefix']}-{size}",
+                    size=size,
+                    color="",
+                    sale_price=pd["price"],
+                    cost_price=0.0,
+                    low_stock_threshold=5,
+                    is_active=True
+                )
                 session.add(variant)
                 session.flush()
-                session.add(StockLevel(variant_id=variant.id, quantity=qty))
+
+                stock = StockLevel(variant=variant, quantity=qty)
+                session.add(stock)
